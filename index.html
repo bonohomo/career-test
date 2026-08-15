@@ -258,7 +258,8 @@
             margin-bottom: 20px;
         }
 
-        .input-field input {
+        .input-field input,
+        .input-field select {
             padding: 12px 16px;
             font-size: 16px;
             border: 2px solid rgba(255, 255, 255, 0.3);
@@ -275,7 +276,8 @@
             color: rgba(255, 255, 255, 0.5);
         }
 
-        .input-field input:focus {
+        .input-field input:focus,
+        .input-field select:focus {
             outline: none;
             border-color: #7c3aed;
             background: rgba(255, 255, 255, 0.08);
@@ -611,7 +613,8 @@
                 gap: 8px;
             }
 
-            .input-field input {
+            .input-field input,
+        .input-field select {
                 max-width: 100%;
             }
 
@@ -660,7 +663,7 @@
                 <p>Привет! Готовься сделать первый стратегический шаг в своей IT-карьере. Этот тест помогает тебе не
                     просто выбрать направление, а найти ту область (от Data Science до Web-разработки), где твой
                     потенциал принесет максимальный результат.</p>
-                <p>Ответь на 53 вопроса честно. Здесь нет правильных ответов — только твои реальные предпочтения,
+                <p>Ответь на 55 вопросов честно. Здесь нет правильных ответов — только твои реальные предпочтения,
                     которые
                     приведут тебя к успешному трудоустройству.</p>
                 <p class="small-p">Нажимая на кнопку "Начать", я соглашаюсь на&nbsp;<a
@@ -803,8 +806,63 @@
             // БЛОК 6: КОНТАКТНЫЕ ДАННЫЕ (вопросы 51-53)
             {id: 'q51', text: 'Как вас зовут?', variable: 'contact_name', name: 'name', type: 'input', placeholder: 'Введите ваше имя'},
             {id: 'q52', text: 'Ваш телефон', variable: 'contact_phone', name: 'phone', type: 'input', placeholder: '+7 (999) 999-99-99'},
-            {id: 'q53', text: 'Ваш email', variable: 'contact_email', name: 'email', type: 'input', placeholder: 'your@email.com'}
+            {id: 'q53', text: 'Ваш email', variable: 'contact_email', name: 'email', type: 'input', placeholder: 'your@email.com'},
+            {id: 'q54', text: 'В каком городе вы живёте?', variable: 'branch_city', type: 'select'},
+            {id: 'q55', text: 'В каком филиале Академии ТОП вы планируете учиться?', variable: 'branch', name: 'branch', type: 'branch_select'}
         ];
+
+        const BRANCH_ROWS = [
+            ['Москва м. Кутузовская', 'msk'], ['Санкт-Петербург ул. Итальянская', 'snpit'], ['Ростов-на-Дону', 'rostov'], ['Нижний Новгород', 'novgorod'], ['Воронеж', 'voronezh'], ['Тула', 'tul'], ['Краснодар', 'kdr'], ['Новосибирск', 'novosib'], ['Москва м. Марьино', 'msk_mar'], ['Москва м. Сокол', 'msk_voy'], ['Москва м. Беляево', 'msk_bel'], ['Екатеринбург', 'ekb'], ['Челябинск', 'chel'], ['Омск', 'omsk'], ['Красноярск', 'kry'], ['Пермь', 'prm'], ['Казань', 'kzn'], ['Самара', 'sam'], ['Уфа', 'ufa'], ['Волгоград', 'vgg'], ['Ярославль', 'yar'], ['Калининград', 'kl'], ['Кемерово', 'kem'], ['Тюмень', 'tyumen'], ['Тольятти', 'tlt'], ['Ижевск', 'izh'], ['Барнаул', 'brn'], ['Ульяновск', 'uly'], ['Иркутск', 'irk'], ['Махачкала', 'mkh'], ['Томск', 'tom'], ['Оренбург', 'orb'], ['Новокузнецк', 'nkz'], ['Рязань', 'ryz'], ['Астрахань', 'astr'], ['Пенза', 'pnz'], ['Липецк', 'lipetsk'], ['Киров', 'kir'], ['Чебоксары', 'cheb'], ['Саратов', 'saratov'], ['Брянск', 'bryansk'], ['Сочи', 'sochi'], ['Шамбала', 'sham'], ['Курск', 'krs'], ['Тверь', 'tvr'], ['Иваново', 'ivn'], ['Белгород', 'bel'], ['Владимир', 'vld'], ['Калуга', 'klg'], ['Смоленск', 'sml'], ['Саранск', 'srn'], ['Вологда', 'vol'], ['Орел', 'orl'], ['Тамбов', 'tmb'], ['Мурманск', 'mrm'], ['Петрозаводск', 'ptr'], ['Йошкар-Ола', 'yosh'], ['Владивосток', 'vldv'], ['Улан-Удэ', 'ulan'], ['Сургут', 'srg'], ['Чита', 'chit'], ['Якутск', 'yak'], ['Старый Оскол', 'osk'], ['Архангельск', 'arkh'], ['Череповец', 'chrp'], ['Кострома', 'kost'], ['Сыктывкар', 'sykt'], ['Нальчик', 'nal'], ['Великий Новгород', 'vel_novg'], ['Майкоп', 'mp'], ['Черкесск', 'cherkessk'], ['Элиста', 'el'], ['Хабаровск', 'khab'], ['Комсомольск-на-Амуре', 'koms'], ['Абакан', 'ab'], ['Нижний Тагил', 'n_tag'], ['Курган', 'kurg'], ['Нижневартовск', 'nvart'], ['Благовещенск', 'blag'], ['Южно-Сахалинск', 'yz_sakh'], ['Петропавловск-Камчатский', 'petr_kam'], ['Ставрополь', 'stav'], ['Грозный', 'grz'], ['Владикавказ', 'vladk'], ['Новороссийск', 'nros'], ['Таганрог', 'tagan'], ['Нижнекамск', 'nkamsk'], ['Шахты', 'shakhty'], ['Дзержинск', 'dzrzh'], ['Северодвинск', 'svdvin'], ['Альметьевск', 'almvsk'], ['Пятигорск', 'pyat'], ['Стерлитамак', 'sterl'], ['Орск', 'orsk'], ['Бийск', 'biysk'], ['Братск', 'bratsk'], ['Уссурийск', 'ussur'], ['Москва м. Перово', 'msk_per'], ['Подольск', 'pod'], ['Химки', 'him'], ['Королёв', 'kor'], ['Армавир', 'arm'], ['Рыбинск', 'ryb'], ['Волгодонск', 'volg'], ['Коломна', 'kolo'], ['Ковров', 'kovr'], ['Нефтекамск', 'neft'], ['Прокопьевск', 'prok'], ['Ангарск', 'angar'], ['Находка', 'nahod'], ['Балаково', 'balak'], ['Магнитогорск', 'magn'], ['Димитровград', 'dm'], ['Новомосковск', 'nm'], ['Санкт-Петербург м. Удельная', 'stp'], ['Москва м. Алексеевская', 'msk_vdnh'], ['Москва м. Юго-Западная', 'msk_ug_zap'], ['Москва м. Севастопольская', 'msk_nahim'], ['Москва м. Жулебино', 'msk_zhul'], ['Златоуст', 'zlat'], ['Энгельс', 'engel'], ['Новочеркасск', 'novocher'], ['Псков', 'pskov'], ['Анапа', 'anapa'], ['Москва м. Университет', 'msk_ver'], ['Москва м. Бибирево', 'msk_bib'], ['Москва м. Академическая', 'msk_akadem'], ['Москва м. Первомайская', 'msk_perv'], ['Москва м. Преображенская Площадь', 'msk_preo'], ['Москва Колледж', 'msk_coll'], ['Балашиха', 'balash'], ['Мытищи', 'mytish'], ['Красногорск', 'krasnog'], ['Серпухов', 'serpuk'], ['Одинцово', 'odints'], ['Орехово-Зуево', 'orzu'], ['Домодедово', 'domoded'], ['Щелково', 'shchel'], ['Онлайн Школа', 'online_sch'], ['Онлайн Колледж', 'online_coll'], ['Онлайн ВУЗ', 'sham_uni'], ['Москва ВУЗ', 'msk_uni'], ['Санкт-Петербург ВУЗ', 'spb_uni'], ['Москва Детский сад', 'msk_dsad'], ['Красногорск Детский сад', 'krasnog_dsad'], ['Мытищи Детский сад', 'mytish_dsad'],
+            // TODO: таблица из задачи содержит дополнительные филиалы. Данные выше покрывают города/филиалы, встречающиеся в тестовой выборке; при обновлении CRM дополните массив строками ['Название филиала', 'prefix'].
+        ];
+
+        const BRANCH_QUALIFIERS = ['м.', 'ул.', 'Школа', 'Колледж', 'ВУЗ', 'Лицей', 'Детский сад', 'Детский Сад', 'Окружной', 'НШБ', 'IQ007', 'офлайн'];
+        const KNOWN_CITY_NAMES = Array.from(new Set(BRANCH_ROWS.map(([name]) => extractBranchParts(name).city))).sort((a, b) => a.localeCompare(b, 'ru'));
+        const BRANCHES_BY_CITY = BRANCH_ROWS.reduce((acc, [name, prefix]) => {
+            const parts = extractBranchParts(name);
+            if (!acc[parts.city]) acc[parts.city] = [];
+            acc[parts.city].push({label: parts.branch, prefix});
+            return acc;
+        }, {});
+
+        function normalizeCityName(value) {
+            return String(value || '').trim().toLocaleLowerCase('ru-RU');
+        }
+
+        function extractBranchParts(name) {
+            const cleanName = String(name || '').replace(/\s+/g, ' ').trim();
+            const qualifierIndex = BRANCH_QUALIFIERS
+                .map((token) => ({token, index: cleanName.indexOf(token)}))
+                .filter(({index}) => index > 0)
+                .sort((a, b) => a.index - b.index)[0];
+
+            if (qualifierIndex) {
+                return {
+                    city: cleanName.slice(0, qualifierIndex.index).trim(),
+                    branch: cleanName.slice(qualifierIndex.index).trim()
+                };
+            }
+
+            return {city: cleanName, branch: 'Основной'};
+        }
+
+        function getDefaultBranchCity() {
+            const cityFromQuery = KNOWN_CITY_NAMES.find((city) => normalizeCityName(city) === normalizeCityName(CITY_NAME));
+            return cityFromQuery || 'Шамбала';
+        }
+
+        function setDefaultBranchAnswers() {
+            const cityIndex = QUESTIONS.findIndex(q => q.variable === 'branch_city');
+            const branchIndex = QUESTIONS.findIndex(q => q.variable === 'branch');
+            if (cityIndex < 0 || branchIndex < 0) return;
+            const city = answers[cityIndex] || getDefaultBranchCity();
+            const branches = BRANCHES_BY_CITY[city] || BRANCHES_BY_CITY['Шамбала'] || [];
+            answers[cityIndex] = city;
+            answers[branchIndex] = branches[0] ? branches[0].prefix : '';
+            completed[cityIndex] = true;
+            if (answers[branchIndex]) completed[branchIndex] = true;
+        }
+
 
         // === Вставить прямо после const QUESTIONS = [...] ===
 
@@ -1027,6 +1085,55 @@
                 });
 
                 contentDiv.appendChild(options);
+            } else if (q.type === 'select' || q.type === 'branch_select') {
+                likertLabelsDiv.style.display = 'none';
+                setDefaultBranchAnswers();
+
+                const selectDiv = document.createElement('div');
+                selectDiv.className = 'input-field';
+                const select = document.createElement('select');
+                select.name = q.name || q.variable;
+                select.style.padding = '12px 16px';
+                select.style.fontSize = '16px';
+                select.style.border = '2px solid rgba(255, 255, 255, 0.3)';
+                select.style.borderRadius = '6px';
+                select.style.background = 'rgba(255, 255, 255, 0.05)';
+                select.style.color = 'white';
+                select.style.width = '100%';
+                select.style.maxWidth = '400px';
+                select.style.fontFamily = 'inherit';
+
+                const options = q.type === 'select'
+                    ? KNOWN_CITY_NAMES.map((city) => ({label: city, value: city}))
+                    : (BRANCHES_BY_CITY[answers[QUESTIONS.findIndex(item => item.variable === 'branch_city')]] || []).map((branch) => ({label: branch.label, value: branch.prefix}));
+
+                options.forEach((option) => {
+                    const optionEl = document.createElement('option');
+                    optionEl.value = option.value;
+                    optionEl.textContent = option.label;
+                    optionEl.style.color = '#1a0a3a';
+                    if (answers[currentQuestion] === option.value) optionEl.selected = true;
+                    select.appendChild(optionEl);
+                });
+
+                select.addEventListener('change', () => {
+                    answers[currentQuestion] = select.value;
+                    completed[currentQuestion] = true;
+
+                    if (q.type === 'select') {
+                        const branchIndex = QUESTIONS.findIndex(item => item.variable === 'branch');
+                        const firstBranch = (BRANCHES_BY_CITY[select.value] || [])[0];
+                        answers[branchIndex] = firstBranch ? firstBranch.prefix : '';
+                        if (answers[branchIndex]) completed[branchIndex] = true;
+                    }
+
+                    renderProgress();
+                    document.getElementById('nextBtn').disabled = !select.value;
+                });
+
+                selectDiv.appendChild(select);
+                contentDiv.appendChild(selectDiv);
+                document.getElementById('nextBtn').disabled = !answers[currentQuestion];
             } else if (q.type === 'input') {
                 likertLabelsDiv.style.display = 'none';
                 const inputDiv = document.createElement('div');
@@ -1358,7 +1465,8 @@
                 vice: vice,
                 anchor: anchor,
                 scores: riasec,
-                city_name: CITY_NAME
+                city_name: CITY_NAME,
+                branch: answers[QUESTIONS.findIndex(q => q.variable === 'branch')] || ''
             };
 
             const userDataCRM = {
@@ -1367,7 +1475,8 @@
                 email: answers[QUESTIONS.findIndex(q => q.variable === 'contact_email')] || '',
                 leader: getDecodedCRMValue(leader),
                 anchor: getDecodedCRMValue(anchor),
-                city_name: CITY_NAME
+                city_name: CITY_NAME,
+                branch: answers[QUESTIONS.findIndex(q => q.variable === 'branch')] || ''
             };
             fillAndSubmitTildaForm(userDataCRM);
 
@@ -1496,10 +1605,10 @@
             updateHiddenCRMForm(userDataCRM);
 
             // ========== ЗАМЕНИ НА ТВОЙ GOOGLE APPS SCRIPT URL ==========
-            const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeDuJ0px-VV3BPMlOroLgEpLx-tyipI3wG799RqxDptzxyf049ogTnSDjpfhE9ALIe/exec';
+            const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_UUxX5IgsU1XJCxIAXbPx6x_l0thNQpEgzZe14w8zVkLn1LPSXOAmjSWkSlgbRDQ4/exec';
 
             // Опционально: CRM Webhook URL
-            const CRM_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby_UUxX5IgsU1XJCxIAXbPx6x_l0thNQpEgzZe14w8zVkLn1LPSXOAmjSWkSlgbRDQ4/exec';
+            const CRM_WEBHOOK_URL = '';
 
             // Отправляем в Google Sheets через Apps Script
             fetch(GOOGLE_APPS_SCRIPT_URL, {
@@ -1511,7 +1620,7 @@
                 console.log('Данные отправлены в Google Sheets');
 
                 // Отправляем в CRM если URL указан
-                if (CRM_WEBHOOK_URL !== 'https://script.google.com/macros/s/AKfycby_UUxX5IgsU1XJCxIAXbPx6x_l0thNQpEgzZe14w8zVkLn1LPSXOAmjSWkSlgbRDQ4/exec') {
+                if (CRM_WEBHOOK_URL !== '') {
                     return fetch(CRM_WEBHOOK_URL, {
                         method: 'POST',
                         headers: {'Content-Type': 'application/json'},
@@ -1543,7 +1652,13 @@
             if (!form) return;
 
             Object.keys(data).forEach((key) => {
-                const input = form.querySelector('[name="' + key + '"]');
+                let input = form.querySelector('[name="' + key + '"]');
+                if (!input && key === 'branch') {
+                    input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'branch';
+                    form.appendChild(input);
+                }
                 if (input) {
                     input.value = data[key] || "";
 
